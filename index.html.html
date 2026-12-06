@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بطاقات صحة الفم بلا حدود</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500..800&family=Tajawal:wght@400;500;700&display=swap">
+<style>
+/* VOICE: warm, clear, practical — a care leaflet handed out at a booth
+   IDEA: a stack of pocket care cards, one per disability
+   PICTURE: an adapted toothbrush (foam-grip handle) drawn large in the header
+   COLOUR and TYPE: deep teal field, cream cards, apricot accent; Alexandria + Tajawal
+   LAYOUT: teal header band, sticky chip row, single readable column of cards */
+:root{color-scheme:light dark;--bg:light-dark(#F6F4EE,#0C2629);--card:light-dark(#FFFDF8,#123A3E);--ink:light-dark(#0F3B3F,#EEF3F1);--soft:light-dark(#3E5457,#BCD3D0);--band:#0F3B3F;--acc:light-dark(#A84D16,#F2A65A);--teal:light-dark(#2B8C84,#5CC2B7);--chl:light-dark(#E9E4D8,#1B4A4F)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 'Tajawal',Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Alexandria',Tahoma,sans-serif;margin:0;line-height:1.25}
+
+header{background:var(--band);color:#F6F4EE;padding:clamp(28px,5vw,56px) max(5vw,18px) 0}
+.hero{max-width:880px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:end}
+.eyebrow{color:#F2A65A;font-weight:700;margin:0 0 8px;font-size:15px}
+header h1{font-size:clamp(34px,7vw,52px);text-wrap:balance}
+header p.lede{color:#C9DEDC;margin:12px 0 28px;font-size:18px}
+.pic{height:220px;position:relative}
+.pic svg{position:absolute;inset:0;width:100%;height:100%}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}
+.scroll{display:flex;gap:8px;overflow-x:auto;padding:12px max(5vw,18px);max-width:960px;margin:0 auto}
+.scroll a{flex:none;text-decoration:none;color:var(--ink);background:var(--card);border-radius:999px;padding:10px 16px;font-weight:700;font-size:15px;min-height:44px;display:flex;align-items:center}
+.scroll a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+main{max-width:880px;margin:0 auto;padding:28px max(5vw,18px) 56px;display:flex;flex-direction:column;gap:24px}
+.card{background:var(--card);border-radius:20px;padding:clamp(20px,4vw,32px)}
+.card h2{font-size:clamp(24px,4.5vw,32px)}
+.ex{color:var(--soft);margin:4px 0 16px}
+.chl{background:var(--chl);border-radius:14px;padding:14px 18px;margin:0 0 18px}
+.chl b{color:var(--acc)}
+ol.tips{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px;counter-reset:t}
+ol.tips li{counter-increment:t;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start}
+ol.tips li::before{content:counter(t,arabic-indic);width:44px;height:44px;border-radius:50%;background:var(--teal);color:#FFFDF8;display:grid;place-items:center;font:700 19px 'Alexandria',Tahoma,sans-serif}
+ol.tips h3{font-size:19px;margin-bottom:2px}
+ol.tips p{margin:0;color:var(--soft)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;background:var(--chl);border-radius:14px;padding:14px;font-weight:700;text-align:center}
+.steps li::before{content:counter(s,arabic-indic);display:block;font:800 28px 'Alexandria',Tahoma,sans-serif;color:var(--acc)}
+.warn{background:#F2A65A;color:#0F3B3F}
+.warn .ex,.warn p{color:#0F3B3F}
+.home h2{font-size:clamp(24px,4.5vw,32px)}
+.picker{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.picker a{display:flex;flex-direction:column;gap:2px;min-height:88px;justify-content:center;padding:16px 18px;border-radius:16px;background:var(--card);color:var(--ink);text-decoration:none;border:2px solid transparent}
+.picker a b{font:700 19px/1.3 'Alexandria',Tahoma,sans-serif}
+.picker a span{color:var(--soft);font-size:15px}
+.picker a:hover{border-color:var(--teal)}
+.picker a:focus-visible,.all:focus-visible,.bar a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.all{display:flex;align-items:center;justify-content:center;min-height:56px;margin-top:16px;border-radius:16px;background:var(--band);color:#F6F4EE;text-decoration:none;font:700 18px 'Alexandria',Tahoma,sans-serif}
+.bar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:2;background:var(--bg);padding:10px 0}
+.bar a{min-height:44px;display:flex;align-items:center;padding:0 16px;border-radius:999px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:700}
+[hidden]{display:none!important}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:0 18px 40px}
+@media(max-width:420px){.picker{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr)}.pic{height:160px}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:no-preference){.card{animation:up .5s ease-out both}@keyframes up{from{opacity:0;transform:translateY(12px)}}}
+</style>
+</head>
+<body>
+<header>
+<div class="hero">
+<div>
+<p class="eyebrow">اليوم العالمي للأشخاص ذوي الإعاقة</p>
+<h1>صحة الفم بلا حدود</h1>
+<p class="lede">لكل حاجز حل، ولكل شخص طريقة تناسبه للعناية بفمه وأسنانه. اختر الإعاقة أو المشكلة، وتظهر لك البطاقة المناسبة.</p>
+</div>
+<div class="pic" aria-hidden="true">
+<svg viewBox="0 0 320 220">
+<ellipse cx="160" cy="214" rx="150" ry="10" fill="#0A2C2F"/>
+<g transform="rotate(-18 160 120)">
+<rect x="40" y="108" width="200" height="22" rx="11" fill="#C9DEDC"/>
+<rect x="44" y="110" width="196" height="6" rx="3" fill="#FFFDF8" opacity=".6"/>
+<rect x="30" y="92" width="120" height="54" rx="27" fill="#F2A65A"/>
+<rect x="36" y="96" width="108" height="12" rx="6" fill="#F8C58F"/>
+<g fill="#5CC2B7"><rect x="40" y="92" width="8" height="54" rx="4" opacity=".0"/></g>
+<rect x="232" y="96" width="56" height="16" rx="6" fill="#FFFDF8"/>
+<g fill="#FFFDF8"><rect x="236" y="74" width="7" height="24" rx="3"/><rect x="247" y="70" width="7" height="28" rx="3"/><rect x="258" y="70" width="7" height="28" rx="3"/><rect x="269" y="72" width="7" height="26" rx="3"/><rect x="280" y="76" width="7" height="22" rx="3"/></g>
+<g fill="#2B8C84"><rect x="236" y="74" width="7" height="8" rx="3"/><rect x="258" y="70" width="7" height="8" rx="3"/><rect x="280" y="76" width="7" height="8" rx="3"/></g>
+</g>
+<circle cx="270" cy="40" r="18" fill="#164C51"/><circle cx="40" cy="44" r="10" fill="#164C51"/>
+</svg>
+</div>
+</div>
+</header>
+<main>
+<section class="home" id="home" aria-labelledby="pick-t">
+<h2 id="pick-t">اختر الإعاقة أو المشكلة</h2>
+<p class="ex">اضغط على الخيار المناسب لتظهر لك بطاقته</p>
+<div class="picker">
+<a href="#motor"><b>الإعاقة الحركية</b><span>صعوبة الإمساك بالفرشاة</span></a>
+<a href="#visual"><b>الإعاقة البصرية</b><span>المكفوفون وضعاف البصر</span></a>
+<a href="#hearing"><b>الإعاقة السمعية</b><span>الصم وضعاف السمع</span></a>
+<a href="#autism"><b>التوحد والإعاقة الذهنية</b><span>الحساسية الحسية والروتين</span></a>
+<a href="#down"><b>متلازمة داون</b><span>صحة اللثة والفم</span></a>
+<a href="#swallow"><b>صعوبة البلع</b><span>والتغذية بالأنبوب</span></a>
+<a href="#care"><b>مقدمو الرعاية</b><span>كيف تنظّف أسنان من تساعده</span></a>
+<a href="#steps"><b>خطوات التفريش</b><span>جدول بصري للأطفال</span></a>
+<a href="#options"><b>البدائل المتاحة</b><span>الفلورايد والسيلانت والعيادات</span></a>
+<a href="#wash"><b>قبل استخدام الغسول</b><span>تنبيه مهم</span></a>
+</div>
+<a class="all" href="#all">عرض جميع البطاقات</a>
+</section>
+<div class="bar" id="bar" hidden><a href="#home">→ اختيار آخر</a><a href="#all" id="toall">عرض جميع البطاقات</a></div>
+<section class="card" id="motor"><h2>الإعاقة الحركية</h2><p class="ex">مثل الشلل الدماغي، وإصابات الحبل الشوكي، والتهاب المفاصل</p>
+<p class="chl"><b>التحدي:</b> ضعف القبضة أو محدودية حركة اليد تجعل الإمساك بالفرشاة صعبًا.</p>
+<ol class="tips">
+<li><div><h3>مقبض أكبر</h3><p>كرة تنس أو أنبوب إسفنج أو مقبض دراجة حول الفرشاة لقبضة أسهل.</p></div></li>
+<li><div><h3>الفرشاة الكهربائية</h3><p>تقلل الجهد المطلوب من اليد وتنظف بكفاءة أعلى.</p></div></li>
+<li><div><h3>أدوات مساعدة</h3><p>الفرشاة ثلاثية الأوجه وحامل الخيط يصلان لكل الأسطح بحركة أقل.</p></div></li>
+<li><div><h3>وضعية مقدم الرعاية</h3><p>يقف خلف الشخص ويثبّت رأسه برفق، مع قفل فرامل الكرسي المتحرك.</p></div></li>
+</ol></section>
+<section class="card" id="visual"><h2>الإعاقة البصرية</h2><p class="ex">المكفوفون وضعاف البصر</p>
+<p class="chl"><b>التحدي:</b> صعوبة تقدير كمية المعجون، وإيجاد الأدوات، والتأكد من نظافة كل الأسنان.</p>
+<ol class="tips">
+<li><div><h3>روتين ثابت</h3><p>كل أداة في مكانها دائمًا، وترتيب ثابت لخطوات التفريش.</p></div></li>
+<li><div><h3>المعجون على الإصبع</h3><p>يوضع على الإصبع أولًا ثم على الفرشاة، أو مباشرة في الفم.</p></div></li>
+<li><div><h3>تعليمات بديلة</h3><p>تسجيلات صوتية، أو مطبوعات بطريقة برايل وبخط كبير.</p></div></li>
+<li><div><h3>في العيادة</h3><p>يشرح الطبيب كل إجراء بالكلام قبل لمس المريض.</p></div></li>
+</ol></section>
+<section class="card" id="hearing"><h2>الإعاقة السمعية</h2><p class="ex">الصم وضعاف السمع</p>
+<p class="chl"><b>التحدي:</b> التعليمات الشفهية لا تصل، ويزيد القلق عندما لا يُفهم ما يحدث في العيادة.</p>
+<ol class="tips">
+<li><div><h3>اعرض ولا تكتفِ بالكلام</h3><p>عرض عملي على نموذج أسنان، وفيديو توضيحي بلغة الإشارة.</p></div></li>
+<li><div><h3>واجه الشخص</h3><p>تحدث ووجهك مقابله ليرى الشفاه وتعابير الوجه، وأنزل الكمامة عند الشرح إن أمكن.</p></div></li>
+<li><div><h3>اكتب باختصار</h3><p>خطوات مكتوبة قصيرة ومصوّرة يأخذها معه إلى البيت.</p></div></li>
+</ol></section>
+<section class="card" id="autism"><h2>التوحد والإعاقة الذهنية</h2><p class="ex">اضطراب طيف التوحد، والإعاقات الذهنية بدرجاتها</p>
+<p class="chl"><b>التحدي:</b> الحساسية الحسية وصعوبة تقبّل التغيير تجعل التفريش وزيارة العيادة تجربة مزعجة.</p>
+<ol class="tips">
+<li><div><h3>جدول بصري</h3><p>صور متسلسلة لخطوات التفريش، وقصص اجتماعية تشرح زيارة الطبيب.</p></div></li>
+<li><div><h3>مراعاة الحواس</h3><p>فرشاة ناعمة، ومعجون بدون نكهة قوية وقليل الرغوة.</p></div></li>
+<li><div><h3>مؤقت أو أغنية</h3><p>يحدد بداية التفريش ونهايته بوضوح، لمدة دقيقتين.</p></div></li>
+<li><div><h3>زيارات تعوّد</h3><p>زيارة أو أكثر للتعرف على العيادة والفريق قبل أي علاج.</p></div></li>
+</ol></section>
+<section class="card" id="down"><h2>متلازمة داون</h2><p class="ex">احتياجات خاصة في صحة اللثة والفم</p>
+<p class="chl"><b>التحدي:</b> خطر أعلى لأمراض اللثة، مع التنفس الفموي وكِبر حجم اللسان.</p>
+<ol class="tips">
+<li><div><h3>متابعة دورية</h3><p>فحص وتنظيف مهني منتظم بحسب ما يحدده طبيب الأسنان.</p></div></li>
+<li><div><h3>العناية باللثة</h3><p>تفريش منتظم مع التركيز على خط اللثة، ومساعدة مقدم الرعاية عند الحاجة.</p></div></li>
+<li><div><h3>مواجهة جفاف الفم</h3><p>شرب الماء بانتظام، ومناقشة التنفس الفموي مع الطبيب.</p></div></li>
+</ol></section>
+<section class="card" id="swallow"><h2>صعوبة البلع والتغذية بالأنبوب</h2><p class="ex">بعد الجلطات، ومع بعض الإعاقات الحركية والعصبية</p>
+<p class="chl"><b>التحدي:</b> خطر الشَّرَق أو دخول السوائل إلى الرئة أثناء التفريش أو المضمضة.</p>
+<ol class="tips">
+<li><div><h3>معجون قليل الرغوة</h3><p>بكمية صغيرة جدًا، مع جلوس مستقيم وميل الرأس قليلًا إلى الأمام.</p></div></li>
+<li><div><h3>الغسول بالمسح</h3><p>إسفنجة فم أو شاش مبلل بغسول خالٍ من الكحول، بدل المضمضة.</p></div></li>
+<li><div><h3>الفم يحتاج عناية دائمًا</h3><p>مريض الأنبوب يحتاج تنظيف فم يومي حتى لو لا يأكل بالفم.</p></div></li>
+</ol></section>
+<section class="card" id="care"><h2>دليل مقدمي الرعاية</h2><p class="ex">كيف تنظّف أسنان شخص تساعده بأمان وراحة</p>
+<p class="chl"><b>المبدأ:</b> الأمان أولًا، ثم الراحة، ثم النظافة. واشرح للشخص ما ستفعله قبل أن تبدأ.</p>
+<ol class="tips">
+<li><div><h3>الوضعية</h3><p>قف خلف الشخص أو بجانبه، وثبّت رأسه برفق بذراعك أو بمسند الكرسي.</p></div></li>
+<li><div><h3>الكرسي المتحرك</h3><p>اقفل الفرامل أولًا، ويمكن إسناد الرأس إلى صدرك أو إلى وسادة.</p></div></li>
+<li><div><h3>إبقاء الفم مفتوحًا</h3><p>لا تضع أصابعك بين الأسنان؛ استخدم فاتح فم مخصصًا أو فرشاة ثانية.</p></div></li>
+<li><div><h3>التفريش</h3><p>مرتين يوميًا لدقيقتين بمعجون فلورايد، وبلا مضمضة لمن لا يستطيع البصق.</p></div></li>
+</ol></section>
+<section class="card" id="steps"><h2>خطوات تفريش أسناني</h2><p class="ex">جدول بصري لأطفال التوحد والإعاقة الذهنية: نفس الخطوات، بنفس الترتيب، كل يوم</p>
+<ol class="steps">
+<li>أبلّل الفرشاة</li><li>أضع معجونًا بحجم حبة البازلاء</li><li>أنظّف الأسنان من الخارج</li><li>أنظّفها من الداخل</li><li>أنظّف أسطح المضغ</li><li>أبصق المعجون، وانتهيت!</li>
+</ol></section>
+<section class="card" id="options"><h2>البدائل المتاحة</h2><p class="ex">عندما يصعب التنظيف اليومي، تساعد هذه البدائل على حماية الأسنان</p>
+<ol class="tips">
+<li><div><h3>ورنيش الفلورايد</h3><p>يقوّي المينا ويقلل التسوس، ويُطبَّق في دقائق.</p></div></li>
+<li><div><h3>مانع التسوس (السيلانت)</h3><p>طبقة تحمي أسطح الأضراس من التسوس.</p></div></li>
+<li><div><h3>أدوية بلا سكر</h3><p>اسأل الطبيب أو الصيدلي عن بديل للأدوية الشراب المحلاة.</p></div></li>
+<li><div><h3>عيادات متخصصة</h3><p>عيادات ذوي الاحتياجات الخاصة، والعلاج تحت التخدير العام عند الحاجة.</p></div></li>
+</ol></section>
+<section class="card warn" id="wash"><h2>قبل استخدام الغسول</h2>
+<p><b>المضمضة فقط لمن يستطيع البصق.</b> مع صعوبة البلع يُستخدم بالمسح بإسفنجة فم أو شاش. والأطفال تحت إشراف شخص بالغ، مع اتباع تعليمات العبوة حسب العمر.</p></section>
+</main>
+<footer>قسم علوم الفم التشخيصية · صحة الفم بلا حدود</footer>
+<script>
+{
+const cards=[...document.querySelectorAll('main section.card')];
+const home=document.getElementById('home'),bar=document.getElementById('bar'),toall=document.getElementById('toall');
+const ids=cards.map(c=>c.id);
+function show(){
+  const h=location.hash.slice(1);
+  const one=ids.includes(h),all=h==='all';
+  home.hidden=one||all;bar.hidden=!(one||all);toall.hidden=all;
+  cards.forEach(c=>{c.hidden=!(all||c.id===h)});
+  if(one||all)window.scrollTo(0,document.querySelector('main').offsetTop-8);
+}
+window.addEventListener('hashchange',show);show();
+}
+</script>
+</body>
+</html>
